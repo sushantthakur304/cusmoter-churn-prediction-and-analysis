@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Churn Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6978;
+      --line: #d7dde5;
+      --panel: #ffffff;
+      --page: #f4f7fb;
+      --accent: #e45756;
+      --accent-soft: #f7c6c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    header {
+      padding: 28px 32px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    p { margin: 0; color: var(--muted); }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 40px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .card strong {
+      display: block;
+      font-size: 26px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-top: 16px;
+      padding: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .number { text-align: right; font-weight: 700; }
+    .bar-track {
+      height: 12px;
+      background: #edf1f6;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+    }
+    @media (max-width: 760px) {
+      header { padding: 22px 18px 14px; }
+      .cards { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
+      th:nth-child(2), td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Customer Churn Dashboard</h1>
+    <p>Power BI-ready stakeholder view for retention planning.</p>
+  </header>
+  <main>
+    <div class="cards">
+        <article class="card">
+          <span>Total Customers</span>
+          <strong>7,003</strong>
+        </article>
+        
+        <article class="card">
+          <span>Churned Customers</span>
+          <strong>1,910</strong>
+        </article>
+        
+        <article class="card">
+          <span>Overall Churn Rate</span>
+          <strong>27.3%</strong>
+        </article>
+        
+        <article class="card">
+          <span>Avg Monthly Charges</span>
+          <strong>$69.93</strong>
+        </article>
+        </div>
+    
+    <section>
+      <h2>Churn Rate by Region</h2>
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Customers</th><th>Churn Rate</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>West</td>
+              <td>1574</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 100%"></div>
+                </div>
+              </td>
+              <td class="number">29.4%</td>
+            </tr>
+            
+            <tr>
+              <td>South</td>
+              <td>1742</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 94%"></div>
+                </div>
+              </td>
+              <td class="number">27.8%</td>
+            </tr>
+            
+            <tr>
+              <td>North</td>
+              <td>1444</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 89%"></div>
+                </div>
+              </td>
+              <td class="number">26.5%</td>
+            </tr>
+            
+            <tr>
+              <td>Central</td>
+              <td>1015</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 88%"></div>
+                </div>
+              </td>
+              <td class="number">25.9%</td>
+            </tr>
+            
+            <tr>
+              <td>East</td>
+              <td>1228</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 87%"></div>
+                </div>
+              </td>
+              <td class="number">25.8%</td>
+            </tr>
+            </tbody>
+      </table>
+    </section>
+    
+    <section>
+      <h2>Churn Rate by Age Group</h2>
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Customers</th><th>Churn Rate</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>66+</td>
+              <td>426</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 100%"></div>
+                </div>
+              </td>
+              <td class="number">35.4%</td>
+            </tr>
+            
+            <tr>
+              <td>56-65</td>
+              <td>949</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 81%"></div>
+                </div>
+              </td>
+              <td class="number">28.8%</td>
+            </tr>
+            
+            <tr>
+              <td>18-25</td>
+              <td>834</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 80%"></div>
+                </div>
+              </td>
+              <td class="number">28.4%</td>
+            </tr>
+            
+            <tr>
+              <td>36-45</td>
+              <td>1821</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 76%"></div>
+                </div>
+              </td>
+              <td class="number">27.1%</td>
+            </tr>
+            
+            <tr>
+              <td>26-35</td>
+              <td>1378</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 71%"></div>
+                </div>
+              </td>
+              <td class="number">25.5%</td>
+            </tr>
+            
+            <tr>
+              <td>46-55</td>
+              <td>1595</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 71%"></div>
+                </div>
+              </td>
+              <td class="number">25.4%</td>
+            </tr>
+            </tbody>
+      </table>
+    </section>
+    
+    <section>
+      <h2>Churn Rate by Subscription Plan</h2>
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Customers</th><th>Churn Rate</th><th></th></tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>Premium</td>
+              <td>1453</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 100%"></div>
+                </div>
+              </td>
+              <td class="number">39.5%</td>
+            </tr>
+            
+            <tr>
+              <td>Standard</td>
+              <td>2741</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 63%"></div>
+                </div>
+              </td>
+              <td class="number">25.1%</td>
+            </tr>
+            
+            <tr>
+              <td>Basic</td>
+              <td>2809</td>
+              <td>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width: 58%"></div>
+                </div>
+              </td>
+              <td class="number">23.0%</td>
+            </tr>
+            </tbody>
+      </table>
+    </section>
+    
+  </main>
+</body>
+</html>

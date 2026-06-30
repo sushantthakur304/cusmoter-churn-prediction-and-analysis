@@ -1,0 +1,48 @@
+{
+  "raw_rows": 7043,
+  "raw_columns": 23,
+  "missing_before": {
+    "region": 42,
+    "total_charges": 77
+  },
+  "missing_after": {},
+  "rows_before_outlier_removal": 7043,
+  "rows_after_outlier_removal": 7003,
+  "rows_removed_as_outliers": 40,
+  "iqr_bounds": {
+    "age": {
+      "lower": -27.0,
+      "upper": 113.0
+    },
+    "tenure": {
+      "lower": -65.0,
+      "upper": 138.0
+    },
+    "monthly_charges": {
+      "lower": -47.9,
+      "upper": 188.0
+    },
+    "total_charges": {
+      "lower": -5207.415,
+      "upper": 10068.58
+    },
+    "num_support_tickets": {
+      "lower": -6.0,
+      "upper": 8.0
+    },
+    "data_usage_gb": {
+      "lower": -289.95,
+      "upper": 549.0
+    },
+    "avg_call_duration": {
+      "lower": -6.9,
+      "upper": 23.9
+    },
+    "customer_service_calls": {
+      "lower": -6.0,
+      "upper": 8.0
+    }
+  },
+  "cleaned_rows": 7003,
+  "cleaned_columns": 23
+}
